@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Account – Rhino Rakt Donors</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #D62828;
+      --red-dark: #a01e1e;
+      --red-light: #ff4444;
+      --bg: #0e0a0a;
+      --surface: #1a1010;
+      --border: #2e1a1a;
+      --text: #f0e8e8;
+      --muted: #9a8080;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Background texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(214,40,40,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 80% 80%, rgba(214,40,40,0.07) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header {
+      width: 100%;
+      max-width: 700px;
+      padding: 2.5rem 1.5rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      position: relative;
+      z-index: 1;
+      animation: fadeDown 0.6s ease both;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      background: var(--red);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      box-shadow: 0 0 24px rgba(214,40,40,0.45);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    main {
+      width: 100%;
+      max-width: 700px;
+      padding: 2.5rem 1.5rem 4rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.2rem;
+      margin-bottom: 1.2rem;
+      animation: fadeUp 0.5s ease both;
+    }
+    .card:nth-child(2) { animation-delay: 0.1s; }
+    .card:nth-child(3) { animation-delay: 0.2s; }
+
+    .card h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      margin-bottom: 0.7rem;
+      letter-spacing: -0.02em;
+    }
+
+    .card p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    .warn-banner {
+      background: rgba(214,40,40,0.12);
+      border: 1px solid rgba(214,40,40,0.3);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      display: flex;
+      gap: 0.8rem;
+      align-items: flex-start;
+      margin-bottom: 1.8rem;
+    }
+    .warn-banner .icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+    .warn-banner p { color: #f5a0a0; font-size: 0.9rem; line-height: 1.6; }
+
+    .what-deleted ul {
+      list-style: none;
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .what-deleted li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .what-deleted li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--red);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    form { display: flex; flex-direction: column; gap: 1.1rem; }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(214,40,40,0.15);
+    }
+    textarea { resize: vertical; min-height: 100px; }
+    select option { background: #1a1010; }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      margin-top: 0.3rem;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      accent-color: var(--red);
+      margin-top: 2px;
+      cursor: pointer;
+    }
+    .checkbox-row span {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .btn-delete {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 0.9rem 2rem;
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(214,40,40,0.35);
+      margin-top: 0.5rem;
+    }
+    .btn-delete:hover {
+      background: var(--red-light);
+      box-shadow: 0 6px 28px rgba(214,40,40,0.5);
+      transform: translateY(-1px);
+    }
+    .btn-delete:active { transform: scale(0.98); }
+
+    /* Success state */
+    .success-msg {
+      display: none;
+      background: rgba(40, 180, 100, 0.1);
+      border: 1px solid rgba(40, 180, 100, 0.3);
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+      color: #80e0aa;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      text-align: center;
+    }
+    .success-msg.show { display: block; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 1rem;
+      position: relative;
+      z-index: 1;
+      opacity: 0.6;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🦏</div>
+  <div class="brand">
+    <h1>Rhino Rakt Donors</h1>
+    <p>Blood Donation Platform</p>
+  </div>
+</header>
+
+<main>
+
+  <!-- Info card -->
+  <div class="card">
+    <h2>Delete Your Account</h2>
+    <p>We're sorry to see you go. Submitting this form will permanently delete your Rhino Rakt Donors account and all associated data. This action <strong style="color:#f5a0a0">cannot be undone</strong>.</p>
+  </div>
+
+  <!-- What gets deleted -->
+  <div class="card what-deleted" style="animation-delay:0.08s">
+    <h2>What will be deleted</h2>
+    <div class="warn-banner">
+      <span class="icon">⚠️</span>
+      <p>All data listed below will be permanently removed within <strong>7 business days</strong> of your request being processed.</p>
+    </div>
+    <ul>
+      <li>Your profile, name, phone number and photo</li>
+      <li>Blood group and donation history records</li>
+      <li>Donation requests you created or responded to</li>
+      <li>Location and notification preferences</li>
+      <li>All messages and activity logs</li>
+    </ul>
+  </div>
+
+  <!-- Form card -->
+  <div class="card" style="animation-delay:0.16s">
+    <h2>Submit Deletion Request</h2>
+
+    <form id="deleteForm" style="margin-top:1.2rem">
+      <div>
+        <label>Registered Email / Phone</label>
+        <input type="text" id="contact" placeholder="email@example.com or +91 XXXXX XXXXX" required />
+      </div>
+
+      <div>
+        <label>Reason for leaving (optional)</label>
+        <select id="reason">
+          <option value="">Select a reason…</option>
+          <option>I no longer need the app</option>
+          <option>Privacy concerns</option>
+          <option>I created a duplicate account</option>
+          <option>Too many notifications</option>
+          <option>Technical issues</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Additional comments (optional)</label>
+        <textarea id="comments" placeholder="Tell us more…"></textarea>
+      </div>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="confirm" required />
+        <span>I understand that deleting my account is permanent and all my data will be erased. I confirm this is my own account.</span>
+      </div>
+
+      <button type="submit" class="btn-delete">🗑 Delete My Account</button>
+
+      <div class="success-msg" id="successMsg">
+        ✅ Your deletion request has been received.<br/>
+        We'll process it within 7 business days and send a confirmation to your registered contact. For urgent queries, email us at <strong>support@rhinorakt.app</strong>
+      </div>
+    </form>
+  </div>
+
+</main>
+
+<footer>
+  &copy; 2025 Rhino Rakt Donors · <a href="#" style="color:inherit">Privacy Policy</a> · <a href="#" style="color:inherit">Terms of Service</a>
+</footer>
+
+<script>
+  document.getElementById('deleteForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const contact = document.getElementById('contact').value.trim();
+    const confirm = document.getElementById('confirm').checked;
+    if (!contact || !confirm) return;
+
+    const btn = this.querySelector('.btn-delete');
+    btn.disabled = true;
+    btn.textContent = 'Submitting…';
+
+    // Simulate API call
+    setTimeout(() => {
+      btn.style.display = 'none';
+      document.getElementById('successMsg').classList.add('show');
+    }, 1200);
+  });
+</script>
+
+</body>
+</html>
